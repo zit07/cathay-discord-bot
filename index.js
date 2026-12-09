@@ -167,12 +167,12 @@ client.once('ready', (c) => {
                 lastMorningGreetingDate = dateKey; // Đánh dấu là hôm nay đã chúc rồi
             }
 
-            // 2. 🥹 Nhắc "ế" sau 3 tiếng không có tin nhắn (Áp dụng từ 11h trưa đến 22h tối)
-            const THREE_HOURS_MS = 3 * 60 * 60 * 1000; // 3 tiếng tính bằng mili-giây
-            if (Date.now() - lastMessageTime >= THREE_HOURS_MS && isWithinActiveHours()) {
-                await channel.send("Nay ế vậy hả chị Linh 🥹");
-                lastMessageTime = Date.now(); // Reset lại mốc thời gian để đếm 3 tiếng tiếp theo
-            }
+            // // 2. 🥹 Nhắc "ế" sau 3 tiếng không có tin nhắn (Áp dụng từ 11h trưa đến 22h tối)
+            // const THREE_HOURS_MS = 3 * 60 * 60 * 1000; // 3 tiếng tính bằng mili-giây
+            // if (Date.now() - lastMessageTime >= THREE_HOURS_MS && isWithinActiveHours()) {
+            //     await channel.send("Nay ế vậy hả chị Linh 🥹");
+            //     lastMessageTime = Date.now(); // Reset lại mốc thời gian để đếm 3 tiếng tiếp theo
+            // }
         } catch (err) {
             console.error("❌ Lỗi trong tiến trình quét tự động:", err.message);
         }
